@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Virtual Pets API</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5CePC90ZXh0Pjwvc3ZnPgo=">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>🐾 Virtual Pets API</h1>
+            <div id="status" class="status info">
+                🚀 Loading Virtual Pets API...
+            </div>
+        </header>
+
+        <!-- API Information Section -->
+        <section class="api-info">
+            <h2>📋 API Endpoints</h2>
+            <div class="status info">
+                <strong>Available Endpoints:</strong><br>
+                <code>GET /api/pets</code> - Retrieve all pets<br>
+                <code>GET /api/pets/:id</code> - Get specific pet<br>
+                <code>POST /api/pets</code> - Create new pet<br>
+                <code>PUT /api/pets/:id</code> - Update pet<br>
+                <code>DELETE /api/pets/:id</code> - Delete pet<br>
+                <code>POST /api/pets/:id/feed</code> - Feed pet<br>
+                <code>POST /api/pets/:id/play</code> - Play with pet<br>
+                <code>POST /api/pets/:id/sleep</code> - Put pet to sleep<br>
+                <code>POST /api/pets/:id/wake</code> - Wake up pet
+            </div>
+            <button type="button" class="btn secondary" onclick="testAPI()">🧪 Test API Connection</button>
+        </section>
+
+        <!-- Create Pet Section -->
+        <section class="create-pet">
+            <h2>🎮 Create New Pet</h2>
+            <form id="createPetForm" onsubmit="event.preventDefault();">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="petName">Pet Name:</label>
+                        <input type="text" id="petName" name="petName" placeholder="Enter pet name" required aria-describedby="petName-help">
+                        <small id="petName-help" class="form-help">Choose a unique name for your virtual pet</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="petSpecies">Species:</label>
+                        <select id="petSpecies" name="petSpecies" required aria-describedby="petSpecies-help">
+                            <option value="">Select species...</option>
+                            <option value="Dog">🐕 Dog</option>
+                            <option value="Cat">🐱 Cat</option>
+                            <option value="Bird">🐦 Bird</option>
+                            <option value="Fish">🐠 Fish</option>
+                            <option value="Hamster">🐹 Hamster</option>
+                            <option value="Rabbit">🐰 Rabbit</option>
+                            <option value="Dragon">🐉 Dragon</option>
+                        </select>
+                        <small id="petSpecies-help" class="form-help">Select what type of pet you want to create</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="petOwner">Owner Name:</label>
+                        <input type="text" id="petOwner" name="petOwner" placeholder="Your name" aria-describedby="petOwner-help">
+                        <small id="petOwner-help" class="form-help">Optional: Enter your name as the pet owner</small>
+                    </div>
+                    
+                    <button type="button" id="createPet" class="btn">
+                        ✨ Create Pet
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Pets Display Section -->
+        <section class="pets-section">
+            <h2>🏠 My Virtual Pets</h2>
+            <div id="petsContainer">
+                <!-- Pets will be dynamically loaded here -->
+                <div class="status info">
+                    📡 Loading pets from API...
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructions Section -->
+        <section class="instructions">
+            <h2>📖 How to Use</h2>
+            <div class="status info">
+                <strong>Pet Care Instructions:</strong><br>
+                🍖 <strong>Feed:</strong> Increases hunger level (max 100)<br>
+                🎮 <strong>Play:</strong> Increases happiness, decreases energy<br>
+                😴 <strong>Sleep:</strong> Restores energy over time<br>
+                ❤️ <strong>Health:</strong> Decreases over time, care for your pet!<br>
+                ⭐ <strong>Experience:</strong> Gained through activities, increases level<br><br>
+                <em>🎯 Keep your pets happy, healthy, and well-fed to help them grow!</em>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>Virtual Pets API</strong> - Built with Express.js &amp; MongoDB Atlas</p>
+            <p><small>MVC Architecture | RESTful API | Real-time Pet Management</small></p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>

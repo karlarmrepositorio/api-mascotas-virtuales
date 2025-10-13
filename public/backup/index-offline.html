@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Mascotas Virtuales - Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #764ba2;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .status-online {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .status-offline {
+            background: #FF9800;
+            color: white;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: #667eea;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+            min-width: 120px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9em;
+            min-width: 80px;
+        }
+
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .pet-emoji {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .pet-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .pet-stats {
+            margin-bottom: 15px;
+        }
+
+        .stat-bar {
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-progress {
+            width: 100%;
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .stat-fill.hunger { background: linear-gradient(90deg, #ff6b6b, #ff8e53); }
+        .stat-fill.happiness { background: linear-gradient(90deg, #4ecdc4, #44a08d); }
+        .stat-fill.energy { background: linear-gradient(90deg, #feca57, #ff9ff3); }
+
+        .pet-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .demo-controls {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .connection-status {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header h1 { font-size: 2em; }
+            .pets-grid { grid-template-columns: 1fr; }
+            .tabs { flex-direction: column; }
+            .tab-button { margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐾 Mascotas Virtuales</h1>
+            <p>Cuida y juega con tus mascotas digitales</p>
+            <div class="connection-status">
+                <span class="status-indicator" id="connectionStatus">🔄 Verificando conexión...</span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('online')">🌐 Modo Online</button>
+            <button class="tab-button" onclick="switchTab('demo')">🎮 Demo Offline</button>
+        </div>
+
+        <!-- Contenido Online -->
+        <div id="onlineTab" class="tab-content active">
+            <div class="demo-controls">
+                <h3>🔗 Conexión al Servidor</h3>
+                <p>Este modo intenta conectarse al servidor de la API</p>
+                <button class="btn" onclick="checkConnection()">🔄 Verificar Conexión</button>
+                <button class="btn" onclick="loadOnlinePets()">📋 Cargar Mascotas</button>
+            </div>
+
+            <div id="onlinePetForm" style="display: none;">
+                <h3>➕ Crear Nueva Mascota</h3>
+                <form id="petForm">
+                    <div class="form-group">
+                        <label for="petName">Nombre de la mascota:</label>
+                        <input type="text" id="petName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="petType">Tipo de mascota:</label>
+                        <select id="petType" name="type" required>
+                            <option value="">Selecciona un tipo</option>
+                            <option value="perro">🐕 Perro</option>
+                            <option value="gato">🐱 Gato</option>
+                            <option value="conejo">🐰 Conejo</option>
+                            <option value="hamster">🐹 Hámster</option>
+                            <option value="pez">🐟 Pez</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">✨ Crear Mascota</button>
+                </form>
+            </div>
+
+            <div id="onlineMessage"></div>
+            <div id="onlinePetsContainer"></div>
+        </div>
+
+        <!-- Contenido Demo -->
+        <div id="demoTab" class="tab-content">
+            <div class="demo-controls">
+                <h3>🎮 Modo Demostración</h3>
+                <p>Funciona completamente offline - ideal para presentaciones</p>
+                <button class="btn" onclick="createDemoPet()">➕ Crear Mascota Demo</button>
+                <button class="btn" onclick="resetDemo()">🔄 Reiniciar Demo</button>
+            </div>
+
+            <div id="demoMessage"></div>
+            <div id="demoPetsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentTab = 'online';
+        let onlinePets = [];
+        let demoPets = [];
+        let isServerConnected = false;
+
+        // Emojis para tipos de mascotas
+        const petEmojis = {
+            'perro': '🐕',
+            'gato': '🐱',
+            'conejo': '🐰',
+            'hamster': '🐹',
+            'pez': '🐟'
+        };
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            checkConnection();
+            loadDemoPets();
+            
+            // Configurar formulario online
+            const form = document.getElementById('petForm');
+            if (form) {
+                form.addEventListener('submit', handleCreatePet);
+            }
+        }
+
+        // Funciones de tabs
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Actualizar botones
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+            
+            // Actualizar contenido
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        // Funciones de conexión
+        async function checkConnection() {
+            const statusEl = document.getElementById('connectionStatus');
+            statusEl.innerHTML = '🔄 Verificando conexión...';
+            statusEl.className = 'status-indicator';
+            
+            try {
+                const response = await fetch('/api/pets', { 
+                    method: 'GET',
+                    timeout: 5000 
+                });
+                
+                if (response.ok) {
+                    isServerConnected = true;
+                    statusEl.innerHTML = '✅ Conectado al servidor';
+                    statusEl.className = 'status-indicator status-online';
+                    document.getElementById('onlinePetForm').style.display = 'block';
+                    showMessage('online', '¡Conexión exitosa con el servidor!', 'success');
+                } else {
+                    throw new Error('Servidor no disponible');
+                }
+            } catch (error) {
+                isServerConnected = false;
+                statusEl.innerHTML = '❌ Modo Offline';
+                statusEl.className = 'status-indicator status-offline';
+                document.getElementById('onlinePetForm').style.display = 'none';
+                showMessage('online', 'No se pudo conectar al servidor. Usa el modo Demo.', 'error');
+            }
+        }
+
+        // Funciones online
+        async function loadOnlinePets() {
+            if (!isServerConnected) {
+                showMessage('online', 'Sin conexión al servidor', 'error');
+                return;
+            }
+
+            try {
+                showMessage('online', '🔄 Cargando mascotas...', 'info');
+                const response = await fetch('/api/pets');
+                const pets = await response.json();
+                
+                onlinePets = pets;
+                renderOnlinePets();
+                showMessage('online', `✅ ${pets.length} mascotas cargadas`, 'success');
+            } catch (error) {
+                showMessage('online', '❌ Error al cargar mascotas', 'error');
+            }
+        }
+
+        async function handleCreatePet(event) {
+            event.preventDefault();
+            
+            if (!isServerConnected) {
+                showMessage('online', 'Sin conexión al servidor', 'error');
+                return;
+            }
+
+            const formData = new FormData(event.target);
+            const petData = {
+                name: formData.get('name'),
+                type: formData.get('type')
+            };
+
+            try {
+                showMessage('online', '✨ Creando mascota...', 'info');
+                const response = await fetch('/api/pets', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(petData)
+                });
+
+                if (response.ok) {
+                    const newPet = await response.json();
+                    onlinePets.push(newPet);
+                    renderOnlinePets();
+                    event.target.reset();
+                    showMessage('online', `✅ ${petData.name} creado exitosamente!`, 'success');
+                } else {
+                    throw new Error('Error al crear mascota');
+                }
+            } catch (error) {
+                showMessage('online', '❌ Error al crear mascota', 'error');
+            }
+        }
+
+        async function performOnlinePetAction(petId, action) {
+            if (!isServerConnected) {
+                showMessage('online', 'Sin conexión al servidor', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/pets/${petId}/${action}`, {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    const updatedPet = await response.json();
+                    const index = onlinePets.findIndex(p => p._id === petId);
+                    if (index !== -1) {
+                        onlinePets[index] = updatedPet;
+                        renderOnlinePets();
+                    }
+                    
+                    const actionNames = {
+                        feed: 'alimentado',
+                        play: 'jugado',
+                        sleep: 'dormido'
+                    };
+                    showMessage('online', `✅ ${updatedPet.name} ha ${actionNames[action]}!`, 'success');
+                } else {
+                    throw new Error('Error en la acción');
+                }
+            } catch (error) {
+                showMessage('online', '❌ Error al realizar acción', 'error');
+            }
+        }
+
+        function renderOnlinePets() {
+            const container = document.getElementById('onlinePetsContainer');
+            
+            if (onlinePets.length === 0) {
+                container.innerHTML = '<div class="message info">No hay mascotas. ¡Crea tu primera mascota!</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <h3>🏠 Tus Mascotas (${onlinePets.length})</h3>
+                <div class="pets-grid">
+                    ${onlinePets.map(pet => `
+                        <div class="pet-card">
+                            <div class="pet-emoji">${petEmojis[pet.type] || '🐾'}</div>
+                            <div class="pet-name">${pet.name}</div>
+                            <div class="pet-stats">
+                                <div class="stat-bar">
+                                    <div class="stat-label">
+                                        <span>🍖 Hambre</span>
+                                        <span>${pet.hunger}%</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="stat-fill hunger" style="width: ${pet.hunger}%"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-label">
+                                        <span>😊 Felicidad</span>
+                                        <span>${pet.happiness}%</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="stat-fill happiness" style="width: ${pet.happiness}%"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-label">
+                                        <span>⚡ Energía</span>
+                                        <span>${pet.energy}%</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="stat-fill energy" style="width: ${pet.energy}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pet-actions">
+                                <button class="btn btn-small" onclick="performOnlinePetAction('${pet._id}', 'feed')">🍖 Alimentar</button>
+                                <button class="btn btn-small" onclick="performOnlinePetAction('${pet._id}', 'play')">🎾 Jugar</button>
+                                <button class="btn btn-small" onclick="performOnlinePetAction('${pet._id}', 'sleep')">😴 Dormir</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Funciones demo
+        function loadDemoPets() {
+            const saved = localStorage.getItem('demoPets');
+            if (saved) {
+                demoPets = JSON.parse(saved);
+            } else {
+                // Crear mascotas demo por defecto
+                demoPets = [
+                    {
+                        id: 'demo1',
+                        name: 'Buddy',
+                        type: 'perro',
+                        hunger: 75,
+                        happiness: 85,
+                        energy: 60,
+                        created: new Date().toISOString()
+                    },
+                    {
+                        id: 'demo2',
+                        name: 'Whiskers',
+                        type: 'gato',
+                        hunger: 50,
+                        happiness: 70,
+                        energy: 90,
+                        created: new Date().toISOString()
+                    }
+                ];
+                saveDemoPets();
+            }
+            renderDemoPets();
+        }
+
+        function saveDemoPets() {
+            localStorage.setItem('demoPets', JSON.stringify(demoPets));
+        }
+
+        function createDemoPet() {
+            const names = ['Max', 'Luna', 'Charlie', 'Bella', 'Cooper', 'Lucy', 'Rocky', 'Daisy'];
+            const types = ['perro', 'gato', 'conejo', 'hamster', 'pez'];
+            
+            const newPet = {
+                id: 'demo' + Date.now(),
+                name: names[Math.floor(Math.random() * names.length)],
+                type: types[Math.floor(Math.random() * types.length)],
+                hunger: Math.floor(Math.random() * 100),
+                happiness: Math.floor(Math.random() * 100),
+                energy: Math.floor(Math.random() * 100),
+                created: new Date().toISOString()
+            };
+
+            demoPets.push(newPet);
+            saveDemoPets();
+            renderDemoPets();
+            showMessage('demo', `✅ ${newPet.name} ha sido creado!`, 'success');
+        }
+
+        function performDemoPetAction(petId, action) {
+            const pet = demoPets.find(p => p.id === petId);
+            if (!pet) return;
+
+            const changes = {
+                feed: { hunger: 20, happiness: 5, energy: -5 },
+                play: { hunger: -10, happiness: 15, energy: -15 },
+                sleep: { hunger: -5, happiness: 5, energy: 25 }
+            };
+
+            const change = changes[action];
+            pet.hunger = Math.max(0, Math.min(100, pet.hunger + change.hunger));
+            pet.happiness = Math.max(0, Math.min(100, pet.happiness + change.happiness));
+            pet.energy = Math.max(0, Math.min(100, pet.energy + change.energy));
+
+            saveDemoPets();
+            renderDemoPets();
+
+            const actionNames = {
+                feed: 'alimentado',
+                play: 'jugado con',
+                sleep: 'descansado'
+            };
+            showMessage('demo', `✅ ${pet.name} ha ${actionNames[action]}!`, 'success');
+        }
+
+        function resetDemo() {
+            demoPets = [];
+            localStorage.removeItem('demoPets');
+            loadDemoPets();
+            showMessage('demo', '🔄 Demo reiniciado', 'info');
+        }
+
+        function renderDemoPets() {
+            const container = document.getElementById('demoPetsContainer');
+            
+            if (demoPets.length === 0) {
+                container.innerHTML = '<div class="message info">No hay mascotas demo. ¡Crea una!</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <h3>🏠 Mascotas Demo (${demoPets.length})</h3>
+                <div class="pets-grid">
+                    ${demoPets.map(pet => `
+                        <div class="pet-card">
+                            <div class="pet-emoji">${petEmojis[pet.type] || '🐾'}</div>
+                            <div class="pet-name">${pet.name}</div>
+                            <div class="pet-stats">
+                                <div class="stat-bar">
+                                    <div class="stat-label">
+                                        <span>🍖 Hambre</span>
+                                        <span>${pet.hunger}%</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="stat-fill hunger" style="width: ${pet.hunger}%"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-label">
+                                        <span>😊 Felicidad</span>
+                                        <span>${pet.happiness}%</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="stat-fill happiness" style="width: ${pet.happiness}%"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-label">
+                                        <span>⚡ Energía</span>
+                                        <span>${pet.energy}%</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="stat-fill energy" style="width: ${pet.energy}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pet-actions">
+                                <button class="btn btn-small" onclick="performDemoPetAction('${pet.id}', 'feed')">🍖 Alimentar</button>
+                                <button class="btn btn-small" onclick="performDemoPetAction('${pet.id}', 'play')">🎾 Jugar</button>
+                                <button class="btn btn-small" onclick="performDemoPetAction('${pet.id}', 'sleep')">😴 Dormir</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Función auxiliar para mostrar mensajes
+        function showMessage(tab, message, type = 'info') {
+            const messageEl = document.getElementById(tab + 'Message');
+            messageEl.innerHTML = `<div class="message ${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                messageEl.innerHTML = '';
+            }, 3000);
+        }
+
+        // Auto-degradación de stats en demo cada 30 segundos
+        setInterval(() => {
+            if (currentTab === 'demo' && demoPets.length > 0) {
+                demoPets.forEach(pet => {
+                    pet.hunger = Math.max(0, pet.hunger - 1);
+                    pet.happiness = Math.max(0, pet.happiness - 1);
+                    pet.energy = Math.max(0, pet.energy - 1);
+                });
+                saveDemoPets();
+                renderDemoPets();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
